@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:NovoTesteConversorDeMoedas.ViewModels"
+             x:Class="NovoTesteConversorDeMoedas.Views.MainPage">
+
+    <ContentPage.BindingContext>
+        <vm:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20">
+
+            <Label Text="Conversor de Moedas"
+                   FontSize="24"
+                   HorizontalOptions="Center" />
+
+            <Entry Placeholder="Digite o valor"
+                   Keyboard="Numeric"
+                   Text="{Binding Valor}" />
+
+            <Picker Title="Selecione a moeda"
+                    ItemsSource="{Binding Moedas}"
+                    ItemDisplayBinding="{Binding Code}"
+                    SelectedItem="{Binding MoedaSelecionada}" />
+
+            <Button Text="Converter"
+                    Command="{Binding ConverterCommand}" />
+
+            <Label Text="{Binding Resultado, StringFormat='Resultado: {0:C2}'}"
+                   FontSize="18"
+                   TextColor="Green"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
